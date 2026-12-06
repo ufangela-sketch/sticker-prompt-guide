@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生成貼紙優化指令</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-1: #2b2e3a;
+    --bg-2: #1f222b;
+    --accent: #8fa3ff;
+    --accent-soft: #aab8ff;
+    --text: #e9ecf5;
+    --muted: #b4bacb;
+    --card: rgba(255,255,255,0.04);
+    --line: rgba(143,163,255,0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Ubuntu", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: #aebcff;
+    min-height: 100vh;
+    padding: 48px 20px;
+  }
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(30,40,110,0.35);
+  }
+  /* decorative blobs, echoing the template */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #8a93a8 0%, #3a4152 55%, #262a36 100%);
+    opacity: 0.55;
+  }
+  .blob.b1 { width: 260px; height: 220px; top: -70px; left: 30%; border-radius: 60% 40% 55% 45%; }
+  .blob.b2 { width: 180px; height: 150px; top: 30%; right: -40px; border-radius: 40% 60% 50% 50%; opacity: 0.35; }
+  .blob.b3 { width: 200px; height: 170px; bottom: -60px; right: 10%; background: radial-gradient(circle at 35% 30%, #c9b8ff 0%, #6d5fbf 60%, #3a3470 100%); opacity: 0.45; }
+
+  /* top nav */
+  header.nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 40px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+  .brand span { font-weight: 400; }
+  .brand small {
+    display: block;
+    font-family: "Ubuntu", sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 34px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    color: var(--text);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  nav a:hover { color: var(--accent); }
+  .pill {
+    display: inline-block;
+    background: var(--accent);
+    color: #1d2140;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  /* hero */
+  .hero {
+    position: relative;
+    z-index: 2;
+    padding: 40px 40px 56px;
+  }
+  .eyebrow {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 300;
+    font-size: clamp(54px, 9vw, 104px);
+    line-height: 0.98;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+  h1 strong {
+    display: block;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .lead {
+    max-width: 640px;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--text);
+    margin: 28px 0 0;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--accent);
+    color: #1d2140;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 52px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(143,163,255,0.3);
+  }
+  .btn:hover { background: var(--accent-soft); }
+
+  /* content sections */
+  main {
+    position: relative;
+    z-index: 2;
+    padding: 0 40px 60px;
+  }
+  .section-title {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 56px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 14px 0;
+    backdrop-filter: blur(4px);
+  }
+  .card h3 {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.6px;
+    color: var(--text);
+    margin: 0 0 8px;
+    text-transform: uppercase;
+  }
+  .card p, .card li { font-size: 17px; line-height: 1.7; color: var(--muted); }
+  .card ul { padding-left: 20px; margin: 6px 0 0; }
+  .card li { margin: 4px 0; }
+  .card li strong, .card p strong { color: var(--text); font-weight: 500; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .quote {
+    font-size: 17px;
+    color: var(--text);
+    padding: 12px 16px;
+    border-left: 3px solid var(--accent);
+    background: rgba(143,163,255,0.08);
+    border-radius: 8px;
+    margin: 8px 0;
+  }
+  .warn {
+    font-size: 17px;
+    color: #ffd9a3;
+    padding: 12px 16px;
+    border-left: 3px solid #f0a54a;
+    background: rgba(240,165,74,0.08);
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .tag {
+    font-family: "Ubuntu", sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    border: 1px solid var(--accent);
+    background: rgba(143,163,255,0.1);
+    border-radius: 999px;
+    padding: 6px 16px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  th, td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  th {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(143,163,255,0.08);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 24px 40px 30px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .social { display: flex; gap: 12px; }
+  .social span {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #1d2140;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  @media (max-width: 760px) {
+    header.nav, .hero, main, footer { padding-left: 22px; padding-right: 22px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    nav ul { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <header class="nav">
+    <div class="brand">生成貼紙<span>指令</span><small>Sticker Prompt Guide</small></div>
+    <nav>
+      <ul>
+        <li><a href="#rules">通用規則</a></li>
+        <li><a href="#series1">公主風</a></li>
+        <li><a href="#series2">厭世系</a></li>
+        <li><a href="#compare">比較</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#rules">Sign In</a>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Sticker Prompt</p>
+    <h1>生成貼紙<strong>優化指令</strong></h1>
+    <p class="lead">兩組 8 張 2×4 貼紙指令：一組開朗系公主風，一組厭世系 Q 版風。保留人物五官與辨識度，統一風格、留足白邊，方便貼紙機裁切。</p>
+    <a class="btn" href="#series1">Read More</a>
+  </section>
+
+  <main>
+    <h2 class="section-title" id="rules">通用規則</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <h3>保留什麼</h3>
+          <div class="quote">「保留我的五官、臉型、髮型，不要美化、不要換臉。」</div>
+        </div>
+        <div>
+          <h3>不要什麼</h3>
+          <div class="quote">「不要塑膠感、不要過度磨皮、不要加文字。」</div>
+        </div>
+      </div>
+      <div class="warn"><strong>禁止：</strong>錯字、亂碼、簡體字、重複格子、人物變形</div>
+    </div>
+
+    <h2 class="section-title" id="series1">系列一・公主風 老師</h2>
+    <div class="card">
+      <h3>角色設定</h3>
+      <p>每天都正能量滿滿又努力工作的老師。整體採用可愛精緻的迪士尼公主風格（色鉛筆繪畫風），一組 8 張、風格一致的「開朗系似顏繪貼圖」，保留人物五官特色與辨識度。</p>
+    </div>
+    <div class="card">
+      <h3>貼圖需具備</h3>
+      <ul>
+        <li>幸福感滿滿、真實可愛的情緒（溫暖、智慧、祝福、充滿動力、充滿愛、充滿熱忱、快樂開朗等）</li>
+        <li>表情浮誇、溫暖甜美開心，帶點幽默感</li>
+        <li>動作自然生動（快樂上班、充滿創意、傲嬌充滿自信、學識淵博、熱愛小動物、熱愛藝術等）</li>
+        <li>搭配教室與校園情境（電腦、講桌、校園、教室、畫室等）</li>
+        <li>角色比例一致、風格統一，有社群迷因感與高度共鳴，適合數位內容創作</li>
+        <li>個人品牌識別：<strong>「開朗溫柔但又傲嬌愛面子」</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>貼圖文字建議</h3>
+      <div class="tags">
+        <span class="tag">衝啊</span>
+        <span class="tag">今天也在變聰明</span>
+        <span class="tag">好想放假</span>
+        <span class="tag">可以聰明一點嗎？</span>
+        <span class="tag">大家好棒（其實還好）</span>
+        <span class="tag">智慧up up</span>
+        <span class="tag">我愛我的工作</span>
+        <span class="tag">衝勁100%</span>
+        <span class="tag">善知識化身</span>
+        <span class="tag">謝謝，我知道你愛我</span>
+        <span class="tag">我快樂的在燃燒生命</span>
+        <span class="tag">覺得自己很美很棒</span>
+        <span class="tag">沉穩又專業</span>
+        <span class="tag">又是新的一天</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>最終呈現需求</h3>
+      <ul>
+        <li>直式 9:16 貼紙套圖，嚴格 2×4 網格，共 8 張獨立模切貼圖</li>
+        <li>整張畫布為純白平整底圖，無陰影、無紋理，輸出 PNG</li>
+        <li>兩排四列，貼紙間留有顯著寬廣的純白空隙，方便貼紙機感應與裁切</li>
+        <li>每張內含詳細插畫場景，外圍包覆完整厚實的白色切邊外框，貼圖之間不重疊、不黏連</li>
+        <li>每張角色風格一致、表情清楚、文字可讀性高；表情參考提供的照片，五官比例維持不變，需呈現多種角度與多樣化表情</li>
+        <li>調整進第一張圖裡</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title" id="series2">系列二・想退休 老師</h2>
+    <div class="card">
+      <h3>角色設定</h3>
+      <p>每天都想退休但還在努力活著的老師。整體採用可愛精緻的 Q 版風格，一組 8 張、風格一致的「厭世系似顏繪貼圖」，保留人物五官特色與辨識度。</p>
+    </div>
+    <div class="card">
+      <h3>貼圖需具備</h3>
+      <ul>
+        <li>厭世感滿滿但真實可愛的情緒（崩潰、放空、假笑、靈魂出走、被已讀、努力撐住、想下班等）</li>
+        <li>表情浮誇、眼神疲憊，帶點幽默感</li>
+        <li>動作自然生動（熬夜出考題、開會發呆、學生趴睡、改考卷、調解學生糾紛、家長騷擾電話、假裝積極等）</li>
+        <li>搭配教室與校園情境（電腦、講桌、校園、教室、深夜工作桌等）</li>
+        <li>角色比例一致、風格統一，有社群迷因感與高度共鳴，適合數位內容創作</li>
+        <li>個人品牌識別：<strong>「厭世但不放棄」</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>貼圖文字建議</h3>
+      <div class="tags">
+        <span class="tag">我先累</span>
+        <span class="tag">今天也在硬撐</span>
+        <span class="tag">好想消失</span>
+        <span class="tag">可以下班了嗎</span>
+        <span class="tag">我沒事（其實有事）</span>
+        <span class="tag">努力到靈魂出竅</span>
+        <span class="tag">已讀不想回</span>
+        <span class="tag">社交電量0%</span>
+        <span class="tag">人生Loading…</span>
+        <span class="tag">謝謝，我快瘋了</span>
+        <span class="tag">別吵 我在燃燒生命</span>
+        <span class="tag">還活著 已經很棒</span>
+        <span class="tag">假裝專業中</span>
+        <span class="tag">撐過今天就好</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>最終呈現需求</h3>
+      <ul>
+        <li>輸出 PNG，9×16 公分，一整張共 8 張貼圖，兩排四列，以最大空間呈現</li>
+        <li>加大每張貼紙之間的白色留白，讓白色外框更容易區分，方便貼紙機辨識與裁切</li>
+        <li>每張可獨立使用，也可整體輸出；高解析度</li>
+        <li>每張角色風格一致、表情清楚、文字可讀性高；表情參考提供的照片，五官比例維持不變，需呈現多種角度與多樣化表情</li>
+        <li>調整進第一張圖裡</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title" id="compare">兩組比較</h2>
+    <table>
+      <tr><th>項目</th><th>公主風 老師（開朗系）</th><th>想退休 老師（厭世系）</th></tr>
+      <tr><td>畫風</td><td>迪士尼公主、色鉛筆繪畫風</td><td>可愛 Q 版</td></tr>
+      <tr><td>品牌識別</td><td>開朗溫柔但又傲嬌愛面子</td><td>厭世但不放棄</td></tr>
+      <tr><td>情緒基調</td><td>正能量、幸福感</td><td>疲憊、自嘲、幽默</td></tr>
+      <tr><td>貼圖數量</td><td>8 張（2×4）</td><td>8 張（2×4）</td></tr>
+      <tr><td>尺寸與格式</td><td>9:16 直式，PNG，純白底</td><td>PNG，9×16 公分，純白底</td></tr>
+      <tr><td>文字建議數</td><td>14 組</td><td>14 組</td></tr>
+    </table>
+  </main>
+
+  <footer>
+    <span>生成貼紙優化指令 · Sticker Prompt Guide</span>
+    <div class="social"><span>T</span><span>I</span><span>F</span><span>Y</span></div>
+  </footer>
+</div>
+</body>
+</html>
