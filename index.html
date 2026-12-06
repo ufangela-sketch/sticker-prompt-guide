@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生成貼紙優化指令</title>
+<title>自製風格創意貼紙</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -292,6 +292,30 @@
     font-size: 14px;
   }
 
+  .fold { margin-top: 14px; }
+  .fold summary {
+    cursor: pointer;
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .fold ul { padding-left: 20px; margin: 10px 0 0; }
+  .fold li { font-size: 16px; line-height: 1.7; color: var(--muted); margin: 4px 0; }
+  .fold li strong { color: var(--text); font-weight: 500; }
+  pre.tpl {
+    white-space: pre-wrap;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    margin: 10px 0 0;
+  }
   .ref { font-size: 18px; color: var(--text); margin: 0; }
   .ref strong { color: #ff6b6b; font-weight: 500; }
   .field {
@@ -385,146 +409,87 @@
   <div class="blob b3"></div>
 
   <header class="nav">
-    <div class="brand">生成貼紙<span>指令</span><small>Sticker Prompt Guide</small></div>
+    <div class="brand">自製風格<span>創意貼紙</span><small>生成式 AI x 創客實作</small></div>
     <nav>
       <ul>
-        <li><a href="#rules">通用規則</a></li>
-        <li><a href="#series1">公主風</a></li>
-        <li><a href="#series2">厭世系</a></li>
-        <li><a href="#compare">比較</a></li>
+        <li><a href="#steps">操作步驟</a></li>
         <li><a href="#examples">範例</a></li>
         <li><a href="#generator">Prompt產生器</a></li>
       </ul>
     </nav>
-    <a class="pill" href="#rules">Sign In</a>
+    <a class="pill" href="#generator">Get Started</a>
   </header>
 
   <section class="hero">
     <p class="eyebrow">Sticker Prompt</p>
-    <h1>生成貼紙<strong>優化指令</strong></h1>
-    <p class="lead">兩組 8 張 2×4 貼紙指令：一組開朗系公主風，一組厭世系 Q 版風。保留人物五官與辨識度，統一風格、留足白邊，方便貼紙機裁切。</p>
-    <a class="btn" href="#series1">Read More</a>
+    <h1>自製風格<strong>創意貼紙</strong></h1>
+    <p class="lead">依照主角照片與三個變數，自動產生一組 8 張的客製化貼紙套圖指令，並附上英文 Final Prompt。</p>
+    <a class="btn" href="#generator">Read More</a>
   </section>
 
   <main>
-    <h2 class="section-title" id="rules">通用規則</h2>
+    <h2 class="section-title" id="steps">操作步驟</h2>
     <div class="card">
-      <div class="grid-2">
-        <div>
-          <h3>保留什麼</h3>
-          <div class="quote">「保留我的五官、臉型、髮型，不要美化、不要換臉。」</div>
-        </div>
-        <div>
-          <h3>不要什麼</h3>
-          <div class="quote">「不要塑膠感、不要過度磨皮、不要加文字。」</div>
-        </div>
-      </div>
-      <div class="warn"><strong>禁止：</strong>錯字、亂碼、簡體字、重複格子、人物變形</div>
-    </div>
-
-    <h2 class="section-title" id="series1">系列一・公主風 老師</h2>
-    <div class="card">
-      <h3>角色設定</h3>
-      <p>每天都正能量滿滿又努力工作的老師。整體採用可愛精緻的迪士尼公主風格（色鉛筆繪畫風），一組 8 張、風格一致的「開朗系似顏繪貼圖」，保留人物五官特色與辨識度。</p>
-    </div>
-    <div class="card">
-      <h3>貼圖需具備</h3>
+      <h3>事前準備</h3>
       <ul>
-        <li>幸福感滿滿、真實可愛的情緒（溫暖、智慧、祝福、充滿動力、充滿愛、充滿熱忱、快樂開朗等）</li>
-        <li>表情浮誇、溫暖甜美開心，帶點幽默感</li>
-        <li>動作自然生動（快樂上班、充滿創意、傲嬌充滿自信、學識淵博、熱愛小動物、熱愛藝術等）</li>
-        <li>搭配教室與校園情境（電腦、講桌、校園、教室、畫室等）</li>
-        <li>角色比例一致、風格統一，有社群迷因感與高度共鳴，適合數位內容創作</li>
-        <li>個人品牌識別：<strong>「開朗溫柔但又傲嬌愛面子」</strong></li>
+        <li>登入 AI 平台</li>
+        <li>準備一張主角照片（人物或物品）</li>
       </ul>
     </div>
     <div class="card">
-      <h3>貼圖文字建議</h3>
+      <h3>操作流程</h3>
+      <ul>
+        <li>掃描簡報中的 QR code，取得指令內容</li>
+        <li>選擇「拷貝」，貼到 AI 中修改文字，並加入主角照片</li>
+        <li>在【變數輸入區】填入角色主題、視覺風格、人設與性格</li>
+        <li>送出後，AI 會輸出完整的【變數設定區】與【英文 Final Prompt】</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title" id="structure">英文指令結構</h2>
+    <div class="card">
+      <p>通用模板由四段組成，每一段負責告訴 AI 一件事：</p>
+      <ul>
+        <li><strong>第一段（主體）：</strong>要長得像照片裡的人，且繁體中文要清楚。</li>
+        <li><strong>第二段（版型）：</strong>排成 2 排 4 行，每張圖片之間間隔 3mm，不可以壓圖。</li>
+        <li><strong>第三段（背景）：</strong>底圖要極度純白，不可以畫桌面或打陰影。</li>
+        <li><strong>第四段（白邊）：</strong>每張小圖外圍一定要包一圈閉合的白邊。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>英文 Final Prompt 通用模板</h3>
+      <details class="fold">
+        <summary>展開完整模板</summary>
+        <pre class="tpl">**Subject &amp; Style Consistency (PHOTO REFERENCE):**
+The protagonist across ALL 8 stickers must accurately maintain the identity and features (facial details, hair color/style, eye details, specific accessories, and overall likeness) of the specific individual or object from the provided reference photo, translated into a consistent art style defined above. All internal scenes must be detailed and relevant, with vibrant colors. Traditional Chinese typography must be clear, readable, and integrated into the design. No other style variations are permitted.
+
+**Sticker Sheet Layout (STRICT 2x4 GRID):**
+A vertical 9:16 sticker sheet with a perfect, clean 2x4 grid layout containing exactly eight (8) individual, non-overlapping die-cut stickers. Maintain a 3mm spacing between each image.
+
+**Background &amp; Separation:**
+The overall canvas must be a single, flat, pure solid white background, with no tabletop textures, shadows, or background elements, suitable for a transparent PNG export. Every sticker unit must be separated by extra-wide, clean white spacing to ensure easy machine cut path detection.
+
+**Individual Sticker Structure:**
+Each of the 8 stickers must be an independent, cohesive scene featuring the specific protagonist. Each sticker unit must be completely enclosed within a single, continuous, thick white die-cut outline (stroke), which must clearly define the outer border and encompass all internal elements. There must be no other lines, textures, or shadows outside this boundary.</pre>
+      </details>
+    </div>
+
+    <h2 class="section-title" id="styles">視覺風格清單</h2>
+    <div class="card">
       <div class="tags">
-        <span class="tag">衝啊</span>
-        <span class="tag">今天也在變聰明</span>
-        <span class="tag">好想放假</span>
-        <span class="tag">可以聰明一點嗎？</span>
-        <span class="tag">大家好棒（其實還好）</span>
-        <span class="tag">智慧up up</span>
-        <span class="tag">我愛我的工作</span>
-        <span class="tag">衝勁100%</span>
-        <span class="tag">善知識化身</span>
-        <span class="tag">謝謝，我知道你愛我</span>
-        <span class="tag">我快樂的在燃燒生命</span>
-        <span class="tag">覺得自己很美很棒</span>
-        <span class="tag">沉穩又專業</span>
-        <span class="tag">又是新的一天</span>
+        <span class="tag">1. 3D 動畫</span>
+        <span class="tag">2. 日系 Q 版動漫（Chibi/Anime）</span>
+        <span class="tag">3. 美式復古漫畫（Retro Comic）</span>
+        <span class="tag">4. 黏土人／泥塑風（Claymation）</span>
+        <span class="tag">5. 扁平向量插畫（Flat Vector Art）</span>
+        <span class="tag">6. 水彩柔和風（Watercolor Illustration）</span>
+        <span class="tag">7. 賽博朋克／霓虹風（Cyberpunk Neon）</span>
+        <span class="tag">8. 美式卡漫風（Cartoon Network）</span>
+        <span class="tag">9. 復古貼紙／電繪電玩風（90s Retro Sticker）</span>
+        <span class="tag">10. 立體毛絨公仔（Plush Toy／Felt）</span>
       </div>
     </div>
-    <div class="card">
-      <h3>最終呈現需求</h3>
-      <ul>
-        <li>直式 9:16 貼紙套圖，嚴格 2×4 網格，共 8 張獨立模切貼圖</li>
-        <li>整張畫布為純白平整底圖，無陰影、無紋理，輸出 PNG</li>
-        <li>兩排四列，貼紙間留有顯著寬廣的純白空隙，方便貼紙機感應與裁切</li>
-        <li>每張內含詳細插畫場景，外圍包覆完整厚實的白色切邊外框，貼圖之間不重疊、不黏連</li>
-        <li>每張角色風格一致、表情清楚、文字可讀性高；表情參考提供的照片，五官比例維持不變，需呈現多種角度與多樣化表情</li>
-        <li>調整進第一張圖裡</li>
-      </ul>
-    </div>
 
-    <h2 class="section-title" id="series2">系列二・想退休 老師</h2>
-    <div class="card">
-      <h3>角色設定</h3>
-      <p>每天都想退休但還在努力活著的老師。整體採用可愛精緻的 Q 版風格，一組 8 張、風格一致的「厭世系似顏繪貼圖」，保留人物五官特色與辨識度。</p>
-    </div>
-    <div class="card">
-      <h3>貼圖需具備</h3>
-      <ul>
-        <li>厭世感滿滿但真實可愛的情緒（崩潰、放空、假笑、靈魂出走、被已讀、努力撐住、想下班等）</li>
-        <li>表情浮誇、眼神疲憊，帶點幽默感</li>
-        <li>動作自然生動（熬夜出考題、開會發呆、學生趴睡、改考卷、調解學生糾紛、家長騷擾電話、假裝積極等）</li>
-        <li>搭配教室與校園情境（電腦、講桌、校園、教室、深夜工作桌等）</li>
-        <li>角色比例一致、風格統一，有社群迷因感與高度共鳴，適合數位內容創作</li>
-        <li>個人品牌識別：<strong>「厭世但不放棄」</strong></li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>貼圖文字建議</h3>
-      <div class="tags">
-        <span class="tag">我先累</span>
-        <span class="tag">今天也在硬撐</span>
-        <span class="tag">好想消失</span>
-        <span class="tag">可以下班了嗎</span>
-        <span class="tag">我沒事（其實有事）</span>
-        <span class="tag">努力到靈魂出竅</span>
-        <span class="tag">已讀不想回</span>
-        <span class="tag">社交電量0%</span>
-        <span class="tag">人生Loading…</span>
-        <span class="tag">謝謝，我快瘋了</span>
-        <span class="tag">別吵 我在燃燒生命</span>
-        <span class="tag">還活著 已經很棒</span>
-        <span class="tag">假裝專業中</span>
-        <span class="tag">撐過今天就好</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3>最終呈現需求</h3>
-      <ul>
-        <li>輸出 PNG，9×16 公分，一整張共 8 張貼圖，兩排四列，以最大空間呈現</li>
-        <li>加大每張貼紙之間的白色留白，讓白色外框更容易區分，方便貼紙機辨識與裁切</li>
-        <li>每張可獨立使用，也可整體輸出；高解析度</li>
-        <li>每張角色風格一致、表情清楚、文字可讀性高；表情參考提供的照片，五官比例維持不變，需呈現多種角度與多樣化表情</li>
-        <li>調整進第一張圖裡</li>
-      </ul>
-    </div>
-
-    <h2 class="section-title" id="compare">兩組比較</h2>
-    <table>
-      <tr><th>項目</th><th>公主風 老師（開朗系）</th><th>想退休 老師（厭世系）</th></tr>
-      <tr><td>畫風</td><td>迪士尼公主、色鉛筆繪畫風</td><td>可愛 Q 版</td></tr>
-      <tr><td>品牌識別</td><td>開朗溫柔但又傲嬌愛面子</td><td>厭世但不放棄</td></tr>
-      <tr><td>情緒基調</td><td>正能量、幸福感</td><td>疲憊、自嘲、幽默</td></tr>
-      <tr><td>貼圖數量</td><td>8 張（2×4）</td><td>8 張（2×4）</td></tr>
-      <tr><td>尺寸與格式</td><td>9:16 直式，PNG，純白底</td><td>PNG，9×16 公分，純白底</td></tr>
-      <tr><td>文字建議數</td><td>14 組</td><td>14 組</td></tr>
-    </table>
     <h2 class="section-title" id="examples">範例與示意圖</h2>
     <div class="card">
       <p>以下範例來自「修正後貼紙機」說明文件，用來展示貼圖的風格差異、一組 8 張的版面，以及實際輸入指令後的結果。</p>
@@ -555,8 +520,24 @@
     <h2 class="section-title" id="generator">文字情境 Prompt 產生器</h2>
     <div class="card">
       <h3>生成文字情境</h3>
-      <p>製作一套 8 張的客製化貼紙套圖，請根據我所附上的主角照片，以及下方的變數 1、2、3，自動為我發想第 4 項「8 張貼圖情境與情緒」（包含適合的貼圖文字、表情與動作），並直接輸出完整的【變數設定區】與【英文 Final Prompt】。</p>
+      <p>填入下方三個變數後，會直接產生一段完整的文字指令。把它複製後連同主角照片送到 AI 平台，即可生成 8 張貼紙。</p>
       <p class="ref"><strong>我已附上一張特定主角（人物或物品）的參考照片。</strong></p>
+      <details class="fold">
+        <summary>範例變數（簡報第 3 頁）</summary>
+        <ul>
+          <li><strong>1. 角色主題：</strong>為兒子做萬聖節服裝而苦惱的媽媽</li>
+          <li><strong>2. 視覺風格：</strong>3D 動畫風格，可愛精緻，色彩鮮豔</li>
+          <li><strong>3. 人設與性格：</strong>開朗又傲嬌、充滿正能量、熱愛手作</li>
+        </ul>
+      </details>
+    </div>
+    <div class="card">
+      <h3>固定規則（會自動加入指令）</h3>
+      <ul>
+        <li><strong>保留什麼：</strong>「保留我的五官、臉型、髮型，要美化、不要換臉。」</li>
+        <li><strong>不要什麼：</strong>「不要塑膠感、不要過度磨皮。」</li>
+        <li><strong>禁止：</strong>錯字、亂碼、簡體字、重複格子、人物變形</li>
+      </ul>
     </div>
     <div class="card">
       <h3>變數輸入區</h3>
@@ -574,7 +555,7 @@
   </main>
 
   <footer>
-    <span>生成貼紙優化指令 · Sticker Prompt Guide</span>
+    <span>生成式 AI x 創客實作：自製風格創意貼紙</span>
     <div class="social"><span>T</span><span>I</span><span>F</span><span>Y</span></div>
   </footer>
 </div>
@@ -590,14 +571,31 @@
       var style = val('v-style', '[請填入畫風]');
       var persona = val('v-persona', '[請填入性格]');
       return [
-        '製作一套 8 張的客製化貼紙套圖，請根據我所附上的主角照片，以及下方的變數 1、2、3，自動為我發想第 4 項「8 張貼圖情境與情緒」（包含適合的貼圖文字、表情與動作），並直接輸出完整的【變數設定區】與【英文 Final Prompt】。',
+        'Create one customized sticker sheet of exactly 8 stickers (vertical 9:16, strict 2x4 grid), based on the attached reference photo of the protagonist.',
         '',
-        '我已附上一張特定主角（人物或物品）的參考照片。',
+        '[Variables]',
+        '- Character theme: ' + role,
+        '- Visual style: ' + style,
+        '- Personality and temperament: ' + persona,
         '',
-        '【變數輸入區】',
-        '1. 角色主題：' + role,
-        '2. 視覺風格：' + style,
-        '3. 人設與性格：' + persona
+        '[Subject and likeness]',
+        'The protagonist must stay identical across all 8 stickers and match the reference photo. Keep the facial features, face shape and hairstyle from the photo: 保留我的五官、臉型、髮型，要美化、不要換臉。',
+        'Render the character in the visual style above, with varied expressions, poses and angles that reflect the personality.',
+        '',
+        '[Scenes and text]',
+        'Design 8 different scenes and emotions that fit the character theme and personality, with a short Traditional Chinese caption on each sticker. Captions must be clear, readable and integrated into the artwork.',
+        '',
+        '[Layout and separation]',
+        '- Canvas: flat, pure solid white, vertical 9:16 at 90mm x 160mm. No tabletop, texture or shadows. Export as PNG.',
+        '- Grid: exactly 2 columns and 4 rows, 8 stickers in total. Every sticker is the same SMALL size: 29mm wide x 25mm tall, including its white die-cut border. Do not enlarge any sticker.',
+        '- Spacing: exactly 3mm of empty white space between every pair of neighboring stickers, on all four sides (left, right, top, bottom). The grid is centered on the canvas, with about 14.5mm empty margin left and right and about 25.5mm top and bottom.',
+        '- Each sticker is a complete scene enclosed by one continuous, thick white die-cut outline. Nothing overlaps, touches or gets cropped.',
+        '',
+        '[Avoid]',
+        '不要塑膠感、不要過度磨皮。',
+        '',
+        '[Prohibited]',
+        '錯字、亂碼、簡體字、重複格子、人物變形。'
       ].join('\n');
     }
 
