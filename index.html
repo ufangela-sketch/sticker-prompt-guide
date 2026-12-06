@@ -292,6 +292,57 @@
     font-size: 14px;
   }
 
+  .ref { font-size: 18px; color: var(--text); margin: 0; }
+  .ref strong { color: #ff6b6b; font-weight: 500; }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .field span {
+    font-family: "Rajdhani", sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--text);
+    min-width: 150px;
+  }
+  .field input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.06);
+    color: #ff6b6b;
+    font-size: 17px;
+    font-family: inherit;
+  }
+  .field input::placeholder { color: #ff5a5a; opacity: 0.85; }
+  .field input:focus { outline: 2px solid var(--accent); }
+  .gen-btn {
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    margin-top: 10px;
+  }
+  .gen-btn.small { font-size: 16px; padding: 10px 26px; margin-top: 12px; }
+  textarea#out {
+    width: 100%;
+    margin-top: 8px;
+    background: rgba(0,0,0,0.25);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.7;
+    font-family: inherit;
+    resize: vertical;
+  }
+  #copy-msg { margin-left: 12px; color: var(--accent); font-size: 15px; }
+
   @media (max-width: 760px) {
     header.nav, .hero, main, footer { padding-left: 22px; padding-right: 22px; }
     .grid-2 { grid-template-columns: 1fr; }
@@ -313,6 +364,7 @@
         <li><a href="#series1">公主風</a></li>
         <li><a href="#series2">厭世系</a></li>
         <li><a href="#compare">比較</a></li>
+        <li><a href="#generator">Prompt產生器</a></li>
       </ul>
     </nav>
     <a class="pill" href="#rules">Sign In</a>
@@ -444,6 +496,25 @@
       <tr><td>尺寸與格式</td><td>9:16 直式，PNG，純白底</td><td>PNG，9×16 公分，純白底</td></tr>
       <tr><td>文字建議數</td><td>14 組</td><td>14 組</td></tr>
     </table>
+    <h2 class="section-title" id="generator">文字情境 Prompt 產生器</h2>
+    <div class="card">
+      <h3>生成文字情境</h3>
+      <p>製作一套 8 張的客製化貼紙套圖，請根據我所附上的主角照片，以及下方的變數 1、2、3，自動為我發想第 4 項「8 張貼圖情境與情緒」（包含適合的貼圖文字、表情與動作），並直接輸出完整的【變數設定區】與【英文 Final Prompt】。</p>
+      <p class="ref"><strong>我已附上一張特定主角（人物或物品）的參考照片。</strong></p>
+    </div>
+    <div class="card">
+      <h3>變數輸入區</h3>
+      <label class="field"><span>1. 角色主題</span><input id="v-role" type="text" placeholder="請填入角色"></label>
+      <label class="field"><span>2. 視覺風格</span><input id="v-style" type="text" placeholder="請填入畫風"></label>
+      <label class="field"><span>3. 人設與性格</span><input id="v-persona" type="text" placeholder="請填入性格"></label>
+      <button class="btn gen-btn" type="button" id="gen-btn">產生 Prompt</button>
+    </div>
+    <div class="card" id="out-card" hidden>
+      <h3>產生的 Prompt</h3>
+      <textarea id="out" readonly rows="16"></textarea>
+      <button class="btn gen-btn small" type="button" id="copy-btn">複製 Prompt</button>
+      <span id="copy-msg"></span>
+    </div>
   </main>
 
   <footer>
@@ -451,5 +522,52 @@
     <div class="social"><span>T</span><span>I</span><span>F</span><span>Y</span></div>
   </footer>
 </div>
+<script>
+  (function () {
+    function val(id, fallback) {
+      var v = document.getElementById(id).value.trim();
+      return v || fallback;
+    }
+
+    function buildPrompt() {
+      var role = val('v-role', '[請填入角色]');
+      var style = val('v-style', '[請填入畫風]');
+      var persona = val('v-persona', '[請填入性格]');
+      return [
+        '製作一套 8 張的客製化貼紙套圖，請根據我所附上的主角照片，以及下方的變數 1、2、3，自動為我發想第 4 項「8 張貼圖情境與情緒」（包含適合的貼圖文字、表情與動作），並直接輸出完整的【變數設定區】與【英文 Final Prompt】。',
+        '',
+        '我已附上一張特定主角（人物或物品）的參考照片。',
+        '',
+        '【變數輸入區】',
+        '1. 角色主題：' + role,
+        '2. 視覺風格：' + style,
+        '3. 人設與性格：' + persona
+      ].join('\n');
+    }
+
+    var ta = document.getElementById('out');
+    var msg = document.getElementById('copy-msg');
+
+    function done(ok) { msg.textContent = ok ? '已複製到剪貼簿' : '複製失敗，請手動複製'; }
+
+    function copyText() {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { ta.select(); done(document.execCommand('copy')); });
+      } else {
+        ta.select();
+        done(document.execCommand('copy'));
+      }
+    }
+
+    document.getElementById('gen-btn').addEventListener('click', function () {
+      ta.value = buildPrompt();
+      document.getElementById('out-card').hidden = false;
+      document.getElementById('out-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      copyText();
+    });
+
+    document.getElementById('copy-btn').addEventListener('click', copyText);
+  })();
+</script>
 </body>
 </html>
